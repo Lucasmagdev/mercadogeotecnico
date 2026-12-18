@@ -28,6 +28,7 @@ const columns = [
       { to: "/pecas", label: "Alugar" },
       { to: "/empresas", label: "Reputação" },
       { to: "/mensagens", label: "Mensagens" },
+      { to: "/blog", label: "Blog" },
     ],
   },
   {
