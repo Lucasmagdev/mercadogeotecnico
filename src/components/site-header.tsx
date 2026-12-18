@@ -25,6 +25,7 @@ const nav = [
   { to: "/servicos", label: "Serviços" },
   { to: "/empresas", label: "Empresas" },
   { to: "/fornecedores", label: "Fornecedores" },
+  { to: "/blog", label: "Blog" },
 ];
 
 export function SiteHeader() {

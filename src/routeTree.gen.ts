@@ -32,6 +32,7 @@ import { Route as PecasIndexRouteImport } from './routes/pecas.index'
 import { Route as PainelIndexRouteImport } from './routes/painel.index'
 import { Route as EmpresasIndexRouteImport } from './routes/empresas.index'
 import { Route as CadastroIndexRouteImport } from './routes/cadastro.index'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as PecasSlugRouteImport } from './routes/pecas.$slug'
 import { Route as PainelPedidosRouteImport } from './routes/painel.pedidos'
@@ -40,6 +41,7 @@ import { Route as PainelAnalyticsRouteImport } from './routes/painel.analytics'
 import { Route as EmpresasSlugRouteImport } from './routes/empresas.$slug'
 import { Route as CadastroUsuarioRouteImport } from './routes/cadastro.usuario'
 import { Route as CadastroEmpresaRouteImport } from './routes/cadastro.empresa'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminEmpresasRouteImport } from './routes/admin.empresas'
 import { Route as PainelPecasIndexRouteImport } from './routes/painel.pecas.index'
 import { Route as PainelPecasIdRouteImport } from './routes/painel.pecas.$id'
@@ -159,6 +161,11 @@ const CadastroIndexRoute = CadastroIndexRouteImport.update({
   path: '/',
   getParentRoute: () => CadastroRoute,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -199,6 +206,11 @@ const CadastroEmpresaRoute = CadastroEmpresaRouteImport.update({
   path: '/empresa',
   getParentRoute: () => CadastroRoute,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminEmpresasRoute = AdminEmpresasRouteImport.update({
   id: '/empresas',
   path: '/empresas',
@@ -236,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/cadastro/empresa': typeof CadastroEmpresaRoute
   '/cadastro/usuario': typeof CadastroUsuarioRoute
   '/empresas/$slug': typeof EmpresasSlugRoute
@@ -244,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/painel/pedidos': typeof PainelPedidosRoute
   '/pecas/$slug': typeof PecasSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/cadastro/': typeof CadastroIndexRoute
   '/empresas/': typeof EmpresasIndexRoute
   '/painel/': typeof PainelIndexRoute
@@ -267,6 +281,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/cadastro/empresa': typeof CadastroEmpresaRoute
   '/cadastro/usuario': typeof CadastroUsuarioRoute
   '/empresas/$slug': typeof EmpresasSlugRoute
@@ -274,6 +289,7 @@ export interface FileRoutesByTo {
   '/painel/pedidos': typeof PainelPedidosRoute
   '/pecas/$slug': typeof PecasSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/blog': typeof BlogIndexRoute
   '/cadastro': typeof CadastroIndexRoute
   '/empresas': typeof EmpresasIndexRoute
   '/painel': typeof PainelIndexRoute
@@ -303,6 +319,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
   '/admin/empresas': typeof AdminEmpresasRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/cadastro/empresa': typeof CadastroEmpresaRoute
   '/cadastro/usuario': typeof CadastroUsuarioRoute
   '/empresas/$slug': typeof EmpresasSlugRoute
@@ -311,6 +328,7 @@ export interface FileRoutesById {
   '/painel/pedidos': typeof PainelPedidosRoute
   '/pecas/$slug': typeof PecasSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/cadastro/': typeof CadastroIndexRoute
   '/empresas/': typeof EmpresasIndexRoute
   '/painel/': typeof PainelIndexRoute
@@ -341,6 +359,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/termos'
     | '/admin/empresas'
+    | '/blog/$slug'
     | '/cadastro/empresa'
     | '/cadastro/usuario'
     | '/empresas/$slug'
@@ -349,6 +368,7 @@ export interface FileRouteTypes {
     | '/painel/pedidos'
     | '/pecas/$slug'
     | '/admin/'
+    | '/blog/'
     | '/cadastro/'
     | '/empresas/'
     | '/painel/'
@@ -372,6 +392,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/termos'
     | '/admin/empresas'
+    | '/blog/$slug'
     | '/cadastro/empresa'
     | '/cadastro/usuario'
     | '/empresas/$slug'
@@ -379,6 +400,7 @@ export interface FileRouteTypes {
     | '/painel/pedidos'
     | '/pecas/$slug'
     | '/admin'
+    | '/blog'
     | '/cadastro'
     | '/empresas'
     | '/painel'
@@ -407,6 +429,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/termos'
     | '/admin/empresas'
+    | '/blog/$slug'
     | '/cadastro/empresa'
     | '/cadastro/usuario'
     | '/empresas/$slug'
@@ -415,6 +438,7 @@ export interface FileRouteTypes {
     | '/painel/pedidos'
     | '/pecas/$slug'
     | '/admin/'
+    | '/blog/'
     | '/cadastro/'
     | '/empresas/'
     | '/painel/'
@@ -443,6 +467,8 @@ export interface RootRouteChildren {
   ServicosRoute: typeof ServicosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermosRoute: typeof TermosRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -608,6 +634,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CadastroIndexRouteImport
       parentRoute: typeof CadastroRoute
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/'
@@ -663,6 +696,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/cadastro/empresa'
       preLoaderRoute: typeof CadastroEmpresaRouteImport
       parentRoute: typeof CadastroRoute
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/empresas': {
       id: '/admin/empresas'
@@ -793,6 +833,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServicosRoute: ServicosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermosRoute: TermosRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
